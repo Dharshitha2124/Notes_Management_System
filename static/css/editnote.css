@@ -1,0 +1,54 @@
+/* editnote.css */
+
+.edit-container {
+    padding-top: 20px;
+}
+
+.back-link {
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.edit-card h2 {
+    color: var(--color-text-dark);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.edit-card textarea {
+    width: 100%;
+    min-height: 250px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #CBD5E1;
+    border-radius: var(--border-radius);
+    resize: vertical;
+    font-family: var(--font-family-sans);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.edit-card textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    outline: none;
+}
+
+.button-group {
+    text-align: right;
+}
+
+.save-btn {
+    padding: 12px 25px;
+}
+
+/* Inherit dashboard styles for .card and .dashboard-container */

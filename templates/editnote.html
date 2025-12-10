@@ -1,0 +1,28 @@
+{% extends 'base.html'%}
+{% block title%}Edit Note - {{ note.id }}{%endblock%}
+{% block extra_css%}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editnote.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="edit-container dashboard-container">
+
+    <div class="back-link">
+        <a href="{{ url_for('dashboard') }}" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="edit-card card">
+        <h2>✏️ Edit Note #{{ note.id }}</h2>
+
+        <form method="POST">
+            <textarea name="content" required rows="10">{{ note.content }}</textarea>
+            <div class="button-group">
+                <button type="submit" class="save-btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

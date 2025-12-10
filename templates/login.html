@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% set hide_navbar = true %}
+{% set hide_footer = true %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-header">
+    <div class="top-logo"><a href="{{ url_for('home') }}">📝 Notes Management</a></div>
+    <div class="auth-links">
+        <a href="{{ url_for('login') }}" class="active">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </div>
+</div>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back ✨</h2>
+        <p class="subtitle">Login to access your notes</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="input-group">
+                <input type="email" name="email" id="email" required>
+                <label for="email">Email Address</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" id="password" required>
+                <label for="password">Password</label>
+            </div>
+
+            <div class="forgot-link">
+                <a href="{{ url_for('forgotpassword') }}">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | MyNotes{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="container dashboard-container">
+
+    <div class="add-note-box card">
+        <h2>➕ Quick Note</h2>
+        <form action="{{ url_for('create_note') }}" method="POST" class="note-form">
+            <textarea name="content" placeholder="Write your note here... (Markdown supported)" required rows="4"></textarea>
+            <button type="submit" class="add-btn">Save Note</button>
+        </form>
+    </div>
+
+    <hr class="divider">
+
+    <h2 class="notes-title">Your Notes ({{ notes|length }} total)</h2>
+
+    {% if notes %}
+        <div class="notes-grid">
+            {% for note in notes %}
+            <div class="note-card card">
+                <p class="note-content">{{ note.content|truncate(150, true) }}</p>
+                <div class="note-footer">
+                    <span class="date">Created: {{ note.created_at.strftime('%d %b %Y %I:%M %p') }}</span>
+                    <div class="actions">
+                        <a href="{{ url_for('edit_note', note_id=note.id) }}" class="edit">Edit</a>
+                        <a href="{{ url_for('delete_note', note_id=note.id) }}" class="delete" onclick="return confirm('Are you sure you want to permanently delete this note?');">Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No notes yet. Use the "Quick Note" section above to add your first thought!</p>
+            
+
+[Image of empty notebook]
+
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

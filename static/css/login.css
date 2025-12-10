@@ -1,0 +1,132 @@
+/* login.css (Used for all Auth Pages: Login, Register, Forgot, OTP) */
+
+body {
+    background-color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header for Auth pages (replaces separate nav) */
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    width: 100%;
+}
+
+.auth-header .top-logo a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.auth-links a {
+    margin-left: 20px;
+    font-weight: 500;
+    color: var(--color-text-light);
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
+}
+
+.auth-links a.active {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    font-weight: 600;
+}
+
+/* Auth Container */
+.auth-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-card {
+    background-color: var(--color-surface);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--color-text-dark);
+    text-align: center;
+}
+
+.auth-card .subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+/* Input Group focus effect */
+.input-group label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: var(--color-text-light);
+    transition: all 0.2s ease-out;
+    pointer-events: none;
+}
+
+/* Floating Label effect */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    left: 10px;
+    font-size: 0.75rem;
+    background-color: var(--color-surface);
+    padding: 0 5px;
+    color: var(--color-primary);
+}
+
+.forgot-link, .switch-auth-text {
+    text-align: right;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+}
+
+.switch-auth-text {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: var(--color-text-light);
+}
+
+.switch-auth-text a {
+    font-weight: 600;
+}
+
+/* Media Query */
+@media (max-width: 600px) {
+    .auth-header {
+        padding: 20px;
+    }
+    .auth-card {
+        padding: 30px;
+        margin: 20px;
+    }
+    .auth-header .top-logo a {
+        font-size: 1.3rem;
+    }
+    .auth-links a {
+        margin-left: 10px;
+        font-size: 0.9rem;
+    }
+}

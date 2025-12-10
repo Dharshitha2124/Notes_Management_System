@@ -1,0 +1,71 @@
+/* nav.css */
+
+.navbar {
+    width: 100%;
+    height: 60px;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .left .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.navbar .right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar .right .welcome-text {
+    font-size: 1rem;
+    color: var(--color-text-light);
+}
+
+.navbar .right .nav-link {
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.2s;
+}
+
+.navbar .right .nav-link:hover {
+    background-color: #E2E8F0;
+    text-decoration: none;
+}
+
+.navbar .right .btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 15px;
+}
+
+.navbar .right .btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    text-decoration: none;
+}
+
+/* Media Query for smaller screens */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+    .navbar .right {
+        gap: 10px;
+    }
+    .navbar .right .welcome-text {
+        display: none; /* Hide welcome on small screens to save space */
+    }
+}

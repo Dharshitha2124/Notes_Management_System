@@ -1,0 +1,121 @@
+/* Full-page violet background */
+body {
+    background: #7b3cff;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Remove default spacing from base layout */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Top-left logo */
+.top-logo {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    color: white;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Top-right login/register */
+.login-navbar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+.login-navbar a {
+    color: white;
+    margin-left: 20px;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Center form container */
+.center-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* OTP form card */
+.otp-card {
+    background: rgb(252, 250, 250);
+    width: 350px;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(30, 29, 29, 0.938);
+}
+
+/* Floating label input */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 2px solid #0b0b0b;
+    background: transparent;
+    outline: none;
+    font-size: 16px;
+}
+
+.input-group input:focus {
+    border-bottom: 2px solid #7b3cff;
+}
+
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    font-size: 16px;
+    color: #ebdfdf;
+    transition: 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -10px;
+    font-size: 13px;
+    color: #7b3cff;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #7b3cff;
+    color: rgb(234, 229, 229);
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Footer stays centered because base footer is static */
+footer {
+    background:#7b3cff !important;
+    color: white !important;
+    text-align: center !important;
+    padding: 15px 0 !important;
+}

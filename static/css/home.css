@@ -1,0 +1,104 @@
+/* home.css */
+
+.hero {
+    background: linear-gradient(135deg, var(--color-primary), #6B88B8);
+    color: var(--color-surface);
+    padding: 80px 40px;
+    text-align: center;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.hero-content h1 span {
+    color: var(--color-secondary);
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.btn-primary {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 50px;
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background-color: #4AD9B8;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+}
+
+.features-section {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.features-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--color-primary);
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background-color: var(--color-surface);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.feature-card p {
+    color: var(--color-text-light);
+}
+
+/* Media Query */
+@media (max-width: 600px) {
+    .hero {
+        padding: 60px 20px;
+        height: auto;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+    .features-section {
+        padding: 40px 20px;
+    }
+}
